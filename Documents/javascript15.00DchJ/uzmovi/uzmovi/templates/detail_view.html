@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<img src="{{ movies.kino_rasmi.url }}" alt="">
+<h1>{{ movies.kino_nomi }}</h1>
+<h2>{{ movies.janri }}</h2>
+<h3>{{ movies.mamlakat }}</h3>
+<h1>Rejissorlar</h1>
+<img class="w-[50px] h-[50px] rounded-full" src="{{ movies.main_rejissor1.url }}" alt="">
+<img class="w-[50px] h-[50px] rounded-full" src="{{ movies.main_rejissor2.url }}" alt="">
+<h1>Aktyorlar</h1>
+<img class="w-[50px] h-[50px] rounded-full" src="{{ movies.akttyor1.url }}" alt="">
+<img class="w-[50px] h-[50px] rounded-full" src="{{ movies.akttyor2.url }}" alt="">
+
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    <input type="email" placeholder="email " required name="email">
+    <input type="text" placeholder="username " required name="username">
+    <input type="password" placeholder="password " required name="password">
+    <input type="password" placeholder="confirm password " required name="confirm_password">
+    <button type="submit">Davom etish</button>
+</form>
+{% endblock %}

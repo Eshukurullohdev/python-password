@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="w-[100%] h-[80px] bg-[#0C141D] flex items-center justify-between p-[10px]">
+        <img src="https://uzmovi.net/images/optimized/76c07a6de58d01e3b066-320.webp" alt="">
+        <div class="flex items-center gap-[10px]">
+            <div class="w-[102px] h-[74px] hover:bg-[#34403D] flex items-center justify-center text-[#b9c3cf]">
+                <span>Bosh sahifa</span>
+            </div>
+            <div class="w-[102px] h-[74px] hover:bg-[#34403D] flex items-center justify-center text-[#b9c3cf]">
+                <span>Kinolar</span>
+                <i class="fa-solid fa-caret-down"></i>
+            </div>
+            <div class="w-[102px] h-[74px] hover:bg-[#34403D] flex items-center justify-center text-[#b9c3cf]">
+                <span>Seriallar</span>
+            </div>
+            <div class="w-[102px] h-[74px] hover:bg-[#34403D] flex items-center justify-center text-[#b9c3cf]">
+                <span>Janr</span>
+                <i class="fa-solid fa-caret-down"></i>
+
+            </div>
+            <div class="w-[102px] h-[74px] hover:bg-[#34403D] flex items-center justify-center text-[#b9c3cf]">
+                <span>Yil</span>
+                <i class="fa-solid fa-caret-down"></i>
+
+            </div>
+            <div class="w-[102px] h-[74px] hover:bg-[#34403D] flex items-center justify-center text-[#b9c3cf]">
+                <span>Mamlakat</span>
+                <i class="fa-solid fa-caret-down"></i>
+
+            </div>
+            <div class=" flex items-center justify-center text-[#b9c3cf]">
+                <span>Kino yangiliklari</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex items-center justify-between bg-[#070B11]">
+        <div></div>
+        <div class="flex items-center justify-center gap-[10px] w-[245px] h-[43px] border-[1px] border-[#13161C] rounded-[50px] mt-[20px] text-[#b9c3cf] text-[12px] bg-[#101419]">
+            <div class="w-[68px] h-[28px] bg-[#84BF43] rounded-[50px] flex items-center justify-center text-white">
+                <span>Tasodifiy</span>
+            </div>
+            <div>
+                <span>Yangi</span>
+            </div>
+            <div>
+                <span>💗 Kop like olganlar</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex items-center justify-center gap-[20px] pt-[20px] bg-[#070b11] text-white">
+        {% for story in story %}
+        <div class="flex flex-col items-center justify-center">
+            <img class="rounded-full" src="{{story.img.url}}" alt="">
+            <span class="text-[#b9c3cf] text-[12px] mt-[5px]">{{story.story_nom}}</span>
+        </div>
+        {% endfor %}
+
+    </div>
+    <div class="w-[100%] h-[40px] bg-red-600"></div>
+</body>
+
+</html>

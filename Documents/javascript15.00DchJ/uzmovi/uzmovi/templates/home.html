@@ -1,0 +1,355 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="w-[100%]  bg-[#070B11]">
+<form action="/search" method="GET"
+      class="lg:hidden mx-4 mt-5 h-[56px] rounded-2xl bg-[#0d141e] border border-[#1c2634] flex items-center pl-4 pr-2 overflow-hidden">
+  <input
+    type="text"
+    name="q"
+    placeholder="Qidirish..."
+    class="flex-1 min-w-0 h-full bg-transparent outline-none text-[16px] italic text-gray-200 placeholder:text-[#6f7c8e]"
+  >
+  <button type="submit" aria-label="Qidirish"
+          class="w-[44px] h-[44px] shrink-0 flex items-center justify-center text-[#8993a2] hover:text-white transition">
+    <i class="fa-solid fa-magnifying-glass text-[18px]"></i>
+  </button>
+</form>
+
+ 
+<div class="relative group w-[102px] h-[74px] hover:bg-[#34403D] flex items-center justify-center text-[#b9c3cf] cursor-pointer">
+
+    <span>Yil</span>
+    <i class="fa-solid fa-caret-down"></i>
+
+    <!-- Yillar dropdown -->
+    <div class="absolute top-full left-0 hidden group-hover:block bg-[#34403D] w-[120px] z-50">
+
+        {% for year in years %}
+            <a href="?yil={{ year.id }}"
+               class="block px-4 py-2 hover:bg-[#45534f]">
+                {{ year.yil }}
+            </a>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<div class="hidden lg:flex w-full h-[58px] bg-[#080d14] px-[4%] items-center justify-between gap-4">
+<!-- authenticate -->
+ <!-- authenticated -->
+    
+    <div class="flex items-center gap-[5px]">
+        <a href="/login"
+           class="h-[34px] px-3 rounded-lg bg-[#151d29] border border-[#202a38] flex items-center gap-1.5 text-[11px] text-[#aeb9c9] hover:bg-[#202c3b] transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M19 8v6m3-3h-6"/>
+            </svg>
+            Kirish
+        </a>
+        {% if request.user.is_authenticated %}
+        <span>{{ request.user.username }}</span>
+        {% else %}
+
+        <a href="/register"
+           class="h-[34px] px-3 rounded-lg bg-[#151d29] border border-[#202a38] flex items-center text-[11px] text-[#aeb9c9] hover:bg-[#202c3b] transition">
+            Ro'yxatdan o'tish
+        </a>
+        {% endif %}
+        
+        <button class="w-[34px] h-[34px] rounded-lg bg-[#151d29] border border-[#202a38] flex items-center justify-center text-[#aeb9c9] hover:bg-[#202c3b] transition" title="Yuklab olish">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M12 15V3"/>
+            </svg>
+        </button>
+       
+        <button class="w-[34px] h-[34px] rounded-lg bg-[#151d29] border border-[#202a38] flex items-center justify-center text-[#aeb9c9] hover:bg-[#202c3b] transition" title="Filmlar">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M7 3v18M17 3v18M3 8h4m-4 8h4m10-8h4m-4 8h4"/>
+            </svg>
+        </button>
+        
+        <button class="w-[34px] h-[34px] rounded-lg bg-[#151d29] border border-[#202a38] flex items-center justify-center text-[#aeb9c9] hover:bg-[#202c3b] transition" title="Xabarlar">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+            </svg>
+        </button>
+
+        
+        <button class="w-[34px] h-[34px] rounded-lg bg-[#151d29] border border-[#202a38] flex items-center justify-center text-[#aeb9c9] hover:bg-[#202c3b] transition" title="Ma'lumot">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11v5m0-8h.01"/>
+            </svg>
+        </button>
+        
+        <button class="w-[34px] h-[34px] rounded-lg bg-[#151d29] border border-[#202a38] flex items-center justify-center text-[#aeb9c9] hover:bg-[#202c3b] transition" title="Katalog">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7"
+height="7" rx="1"/>
+            </svg>
+        </button>
+        
+        <button class="w-[34px] h-[34px] rounded-lg bg-[#151d29] border border-[#202a38] flex items-center justify-center text-[#aeb9c9] hover:bg-[#202c3b] transition" title="Sozlamalar">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-7.8 7.8a2.1 2.1 0 0 1-3-3l7.8-7.8a6 6 0 0 1 7.9-7.9z"/>
+            </svg>
+        </button>
+
+    </div>
+
+
+    <form action="/search" method="GET"
+          class="w-[42%] max-w-[500px] h-[34px] bg-[#151d29] border border-[#273244] rounded-lg flex items-center overflow-hidden">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Qidirish..."
+            class="flex-1 min-w-0 h-full bg-transparent outline-none px-3 text-[12px] text-gray-200 placeholder:text-[#8993a2]"
+        >
+
+        <button type="submit"
+                class="w-10 h-full flex items-center justify-center text-[#8993a2] hover:text-white transition">
+            <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-4-4"/>
+            </svg>
+        </button>
+
+    </form>
+
+</div>
+</div>
+
+
+<div class="mt-8 pb-10 max-w-[1420px] mx-auto bg-[#070B11]">
+
+  
+  <div class="flex items-stretch gap-4 md:gap-6 px-4 lg:px-[60px] mb-6 md:mb-10">
+    <div class="w-[3px] bg-[#84bf43] rounded"></div>
+    <div>
+      <h2 class="text-[26px] md:text-[40px] font-extrabold text-[#b8c4d9] leading-tight">Premyeralar</h2>
+      <div class="h-px bg-[#1c2634] mt-3 w-[160px] md:w-[260px]"></div>
+    </div>
+  </div>
+
+
+<div class="px-4 lg:px-[60px]">
+    <div class="relative">
+
+        <!-- Carousel -->
+        <div id="bannerCarousel" class="overflow-hidden rounded-[22px] md:rounded-[28px]">
+            <div id="bannerTrack" class="flex transition-transform duration-500 ease-in-out">
+
+                {% for main_banner in main_banner %}
+                <div class="banner-slide w-full shrink-0 relative aspect-[4/5] md:aspect-[2/1] rounded-[22px] md:rounded-[28px] overflow-hidden border border-[#151d29] bg-[#0b1017]">
+
+                    <img
+                        class="absolute inset-0 w-full h-full object-cover"
+                        src="{{ main_banner.img.url }}"
+                        alt="{{ main_banner.banner_nom }}"
+                        draggable="false"
+                    >
+
+                    <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#070b11] via-[#070b11]/70 md:via-[#070b11]/55 to-transparent"></div>
+
+                    <div class="relative z-10 h-full flex flex-col justify-end md:justify-center p-5 md:p-14 md:max-w-[640px]">
+
+                        <p class="text-[#84bf43] text-[11px] md:text-[13px] font-extrabold tracking-[.2em] uppercase mb-3">
+                            Yangi premyera
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <h2 class="text-[24px] text-white">
+                                {{ main_banner.banner_nom }}
+                            </h2>
+
+                            <div class="px-3 h-[30px] flex items-center rounded-lg border border-[#2a3442] bg-[#0b1017]/70 text-white text-[13px] font-bold">
+                                Kriminal
+                            </div>
+
+                            <div class="px-3 h-[30px] flex items-center rounded-lg border border-[#2a3442] bg-[#0b1017]/70 text-white text-[13px] font-bold">
+                                18+
+                            </div>
+
+                            <div class="px-3 h-[30px] flex items-center rounded-lg border border-[#2a3442] bg-[#0b1017]/70 text-[#f5c84b] text-[13px] font-bold">
+                                Kinopoisk 7
+                            </div>
+                        </div>
+
+                        <p class="text-[#e5e9ef] text-[14px] md:text-[18px] leading-relaxed line-clamp-3 mb-5">
+                            {{ main_banner.bannner_tavsifi }}
+                        </p>
+
+                        <a href="#" class="self-start inline-flex items-center gap-3 h-[48px] md:h-[54px] px-7 rounded-full bg-[#84bf43] hover:bg-[#93cf52] text-[#0b1209] font-bold text-[15px] transition">
+                            <i class="fa-solid fa-play text-[12px]"></i>
+                            Tomosha qilish
+                        </a>
+                    </div>
+
+                    <a href="#" class="hidden md:flex absolute right-[12%] top-1/2 -translate-y-1/2 w-[88px] h-[88px] rounded-full bg-white/80 hover:bg-white items-center justify-center text-[#111] text-[26px] transition" aria-label="Play">
+                        <i class="fa-solid fa-play"></i>
+                    </a>
+
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+        <!-- Chap tugma -->
+        <button id="prevBanner"
+            class="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/60 hover:bg-[#84bf43] text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- O'ng tugma -->
+        <button id="nextBanner"
+            class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black/60 hover:bg-[#84bf43] text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Nuqtalar -->
+        <div id="bannerDots" class="flex justify-center gap-2 mt-5"></div>
+
+    </div>
+</div>
+
+
+<div>
+    <h1>kinolar</h1>
+    {%  for movies in movies %}
+    <a href="{% url 'detail_view' movies.id %}">`
+        <img src="{{movies.kino_rasmi.url}}" alt="">
+        <h1>{{ movies.kino_nomi }}</h1>
+        <h1>{{ movies.janri }}</h1>
+    </a>
+    {% endfor %}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const track = document.getElementById("bannerTrack");
+    const slides = document.querySelectorAll(".banner-slide");
+    const prev = document.getElementById("prevBanner");
+    const next = document.getElementById("nextBanner");
+    const dotsContainer = document.getElementById("bannerDots");
+
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+    let startX = 0;
+    let endX = 0;
+
+    const totalSlides = slides.length;
+
+    // Nuqtalarni yaratish
+    slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+
+        dot.className = "w-2.5 h-2.5 rounded-full transition-all duration-300 bg-gray-500";
+
+        dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateCarousel();
+        });
+
+        dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll("button");
+
+    // Carouselni yangilash
+    function updateCarousel() {
+
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        dots.forEach((dot, index) => {
+            if (index === currentIndex) {
+                dot.className = "w-7 h-2.5 rounded-full transition-all duration-300 bg-[#84bf43]";
+            } else {
+                dot.className = "w-2.5 h-2.5 rounded-full transition-all duration-300 bg-gray-500";
+            }
+        });
+    }
+
+    // O'ngga o'tish
+    next.addEventListener("click", function () {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+    });
+
+    // Chapga o'tish
+    prev.addEventListener("click", function () {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+    });
+
+    // Telefon va planshetda swipe
+    track.addEventListener("touchstart", function (e) {
+        startX = e.touches[0].clientX;
+    }, { passive: true });
+
+    track.addEventListener("touchend", function (e) {
+        endX = e.changedTouches[0].clientX;
+
+        if (startX - endX > 50) {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        if (endX - startX > 50) {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+    }, { passive: true });
+
+    // Kompyuterda sichqoncha bilan surish
+    let mouseDown = false;
+
+    track.addEventListener("mousedown", function(e) {
+        mouseDown = true;
+        startX = e.clientX;
+    });
+
+    track.addEventListener("mouseup", function(e) {
+        if (!mouseDown) return;
+
+        endX = e.clientX;
+        mouseDown = false;
+
+        if (startX - endX > 50) {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        } else if (endX - startX > 50) {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+    });
+
+    track.addEventListener("mouseleave", function() {
+        mouseDown = false;
+    });
+
+    updateCarousel();
+
+});
+</script>
+
+
+</div>
+
+</div>
+{% endblock %}

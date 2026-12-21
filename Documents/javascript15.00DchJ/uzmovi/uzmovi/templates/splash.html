@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UZMOVINI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+
+    body {
+      background: #08090d;
+    }
+
+    .logo-glow {
+      text-shadow: 0 0 35px rgba(239,68,68,.45);
+    }
+
+    .loader {
+      animation: loading 1.5s ease-in-out infinite;
+    }
+
+    @keyframes loading {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .fade {
+      animation: fade 1.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes fade {
+      from { opacity: .5; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center text-white overflow-hidden">
+
+  <div class="absolute w-80 h-80 bg-red-600/10 blur-[120px] rounded-full top-1/4 left-1/4"></div>
+  <div class="absolute w-80 h-80 bg-red-600/10 blur-[120px] rounded-full bottom-1/4 right-1/4"></div>
+
+  <main class="relative z-10 flex flex-col items-center text-center px-6">
+
+    <div class="w-20 h-20 rounded-3xl bg-red-600 flex items-center justify-center shadow-2xl shadow-red-600/30 mb-7">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="white">
+        <path d="M7 4.5v15l12-7.5z"/>
+      </svg>
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-black tracking-tighter logo-glow">
+      UZ<span class="text-red-500">MOVINI</span>
+    </h1>
+
+    <p class="text-gray-500 text-xs md:text-sm tracking-[5px] uppercase mt-4">
+      Kino olami shu yerda
+    </p>
+
+    <div class="w-48 h-1 bg-white/10 rounded-full overflow-hidden mt-14">
+      <div class="loader h-full bg-red-500 rounded-full"></div>
+    </div>
+
+    <p class="text-gray-600 text-xs mt-5 fade">
+      Kino olamiga xush kelibsiz...
+    </p>
+
+  </main>
+
+  <div class="absolute bottom-7 text-gray-700 text-[10px] tracking-widest">
+    © 2026 UZMOVINI
+  </div>
+
+  <script>
+    setTimeout(() => {
+      window.location.href = "{% url 'home' %}"
+    }, 1200)
+  </script>
+</body>
+</html>
